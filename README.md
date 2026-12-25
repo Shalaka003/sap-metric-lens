@@ -1,36 +1,31 @@
-# Metric lens · SAP
+# SAP · What did we sell in May?
 
-**Ask what “sales” means before showing a number.** An analyst selects the business definition in the answer itself. The amount, reporting date and visible source change together.
+**Product Management Specialist, Business Data Cloud**
 
-[Open the interactive concept](https://shalaka003.github.io/sap-metric-lens/) · [One-page proposal](brief.pdf) · [Product reference](https://www.sap.com/products/data-cloud/business-data-fabric.html)
+Sales counts orders. Finance counts invoices less credits. An assistant that guesses could misstate May sales by $20,000.
 
-![Interactive preview of Metric lens](preview.png)
+[Open the demo](https://shalaka003.github.io/sap-metric-lens/) · [One-page brief](brief.pdf) · [Product context](https://www.sap.com/products/data-cloud/business-data-fabric.html)
 
-## Try both paths
+![May sales in the US](preview.png)
 
-Start in **Joule · May close**. These examples use simulated records.
+## Try each scenario
 
-| Choose | Expected behavior |
-| --- | --- |
-| Use order date | May orders total $120,000. Source · sales orders by order date. This view includes unbilled orders. |
-| Use posting date | May invoices of $108,000 less $8,000 in credits yield $100,000. Source · finance ledger. |
+- **Ask first** • Waiting for a definition. Check report access and source freshness before showing a figure.
+- **Bookings** • $120,000 booked. Includes orders that may still be unbilled.
+- **Net billings** • $100,000 net billed. Includes posted credits. The $20,000 difference alone cannot explain cancellations.
 
-Open **Explore the model** to inspect the underlying scenarios. You can change inputs and replay the decision without affecting a real account.
+## The Ask
 
-## Design rationale
+Approve a two-week replay of 50 questions. Sales and Finance would lead validation. Build approval stays separate.
 
-SAP describes a semantic layer for shared metrics and business logic. I’d sit with Sales and Finance to collect ambiguous questions, then ask each metric owner to approve its definition, date field, allowed audience and refresh window. Test one team before expanding.
+SAP supports shared business definitions. This proposal asks users to choose between approved measures when both fit the question.
 
-## Pilot and rollback
+Have metric owners label the correct answer, clarification or refusal. Compare with the existing report workflow for the same users and dates.
 
-**Primary measure** · Answers with an approved metric definition
+**Go / no-go** Require at least 48 of 50 correct responses, zero restricted or stale figures, and no increase in unnecessary refusals. Otherwise restore the report link.
 
-Replay 50 approved questions in shadow mode for two weeks. Have owners grade correct answers, clarifications and refusals per eligible question against the current experience. Track unnecessary refusals separately. Block rollout after any unauthorized answer or stale figure. Restore the approved report link and retest every failed case.
+**Outcome** Owner-approved responses per eligible question
 
-## Run locally
+At Capturely, I connected an AI assistant to CRM data and enforced access rules across sources.
 
-Download the repository and open `index.html` in a browser. The preview and `sandbox.html` work without dependencies, accounts, API keys or a build step. Open the proposal from the preview to inspect the experiment design. Reload to reset local state.
-
-## Scope
-
-Independent product exploration by [Shalaka Deshpande](https://github.com/Shalaka003). The examples illustrate a hypothesis. They do not report company performance or imply an affiliation with SAP. No production connections, transactions or live writes.
+Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
